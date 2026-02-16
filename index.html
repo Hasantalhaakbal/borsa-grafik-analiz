@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Neon Analyz - Kurumsal seviye teknik analiz platformu. Profesyonel grafik analizi ve AI destekli piyasa değerlendirmesi.">
+    <title>Neon Analyz - Technical Analysis Platform</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css?v=3">
+
+    <!-- External Libraries -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script
+        src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns/dist/chartjs-adapter-date-fns.bundle.min.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+</head>
+
+<body>
+    <!-- Background Effects -->
+    <div class="bg-gradient"></div>
+    <div class="bg-grid"></div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M13 2L3 14h8l-1 8 10-12h-8l1-8z" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                    </div>
+                    <div class="logo-text">
+                        <h1>Neon Analyz</h1>
+                        <span>Technical Analysis</span>
+                    </div>
+                </div>
+                <div class="header-badge">
+                    <span class="badge-dot"></span>
+                    <span>Senior Analyst</span>
+                </div>
+                <button id="themeToggle" class="theme-toggle" aria-label="Toggle Dark Mode">
+                    <!-- Sun Icon -->
+                    <svg class="sun-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10zM12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                    <!-- Moon Icon -->
+                    <svg class="moon-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"
+                        style="display: none;">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <div class="container">
+
+            <!-- Hero Section -->
+            <section class="hero">
+                <h2 class="hero-title">Profesyonel Finansal Analiz Çözümleri</h2>
+                <p class="hero-subtitle">Yapay zeka destekli algoritmalar ile piyasa verilerini anlamlandırın, stratejik
+                    yatırım kararları alın.</p>
+            </section>
+
+            <!-- Tab Navigation -->
+            <section class="upload-section">
+                <div class="tab-nav">
+                    <button class="tab-btn active" data-tab="symbolTab" id="tabBtnSymbol">
+                        <svg viewBox="0 0 24 24" fill="none" style="width:18px;height:18px;margin-right:0.4rem;">
+                            <path d="M3 3v18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                            <path d="M18 17l-5-5-4 4-3-3" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                        </svg>
+                        Sembol Analizi
+                    </button>
+                    <button class="tab-btn" data-tab="chartTab" id="tabBtnChart">
+                        <svg viewBox="0 0 24 24" fill="none" style="width:18px;height:18px;margin-right:0.4rem;">
+                            <rect x="3" y="3" width="18" height="18" rx="2" ry="2" stroke="currentColor"
+                                stroke-width="2" />
+                            <circle cx="8.5" cy="8.5" r="1.5" stroke="currentColor" stroke-width="2" />
+                            <path d="M21 15l-5-5L5 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                        </svg>
+                        Grafik Analizi
+                    </button>
+                </div>
+
+                <!-- Tab 1: Symbol Analysis (existing) -->
+                <div class="tab-content active" id="symbolTab">
+                    <div class="upload-card glass-card">
+                        <div class="symbol-input-area" id="symbolInputArea">
+                            <div class="upload-icon">
+                                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M3 3v18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round" />
+                                    <path d="M18 17l-5-5-4 4-3-3" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round" />
+                                </svg>
+                            </div>
+                            <h3>Hisse Senedi Analizi</h3>
+                            <p>Hisse senedi sembolü girin ve ücretsiz teknik analiz alın</p>
+
+                            <div class="symbol-input-group">
+                                <input type="text" id="symbolInput" placeholder="Örn: AAPL, TSLA, BTC-USD, THYAO.IS"
+                                    class="symbol-input" list="symbolSuggestions" autocomplete="off">
+                                <datalist id="symbolSuggestions">
+                                    <!-- Borsa İstanbul - BIST 100 -->
+                                    <option value="AEFES.IS">Anadolu Efes</option>
+                                    <option value="AFYON.IS">Afyon Çimento</option>
+                                    <option value="AGESA.IS">AgeSA Hayat ve Emeklilik</option>
+                                    <option value="AGHOL.IS">AG Anadolu Grubu Holding</option>
+                                    <option value="AHGAZ.IS">Ahlatcı Doğalgaz</option>
+                                    <option value="AKBNK.IS">Akbank</option>
+                                    <option value="AKCNS.IS">Akçansa Çimento</option>
+                                    <option value="AKFGY.IS">Akfen GYO</option>
+                                    <option value="AKSA.IS">Aksa Akrilik</option>
+                                    <option value="AKSEN.IS">Aksa Enerji</option>
+                                    <option value="ALARK.IS">Alarko Holding</option>
+                                    <option value="ALFAS.IS">Alfa Solar Enerji</option>
+                                    <option value="ARCLK.IS">Arçelik</option>
+                                    <option value="ARDYZ.IS">Anadolu Isuzu</option>
+                                    <option value="ASELS.IS">ASELSAN</option>
+                                    <option value="ASTOR.IS">Astor Enerji</option>
+                                    <option value="BERAS.IS">Bera Holding</option>
+                                    <option value="BIMAS.IS">BİM Mağazalar</option>
+                                    <option value="BIOEN.IS">Biotrend Enerji</option>
+                                    <option value="BRYAT.IS">Borusan Yatırım</option>
+                                    <option value="BTCIM.IS">Batıçim</option>
+                                    <option value="BUCIM.IS">Bursa Çimento</option>
+                                    <option value="CCOLA.IS">Coca-Cola İçecek</option>
+                                    <option value="CIMSA.IS">Çimsa</option>
+                                    <option value="CWENE.IS">CW Enerji</option>
+                                    <option value="DOAS.IS">Doğuş Otomotiv</option>
+                                    <option value="DOHOL.IS">Doğan Holding</option>
+                                    <option value="ECILC.IS">Eczacıbaşı İlaç</option>
+                                    <option value="EGEEN.IS">Ege Endüstri</option>
+                                    <option value="EKGYO.IS">Emlak Konut GYO</option>
+                                    <option value="ENJSA.IS">Enerjisa Enerji</option>
+                                    <option value="ENKAI.IS">Enka İnşaat</option>
+                                    <option value="EREGL.IS">Ereğli Demir Çelik</option>
+                                    <option value="EUPWR.IS">Europower Enerji</option>
+                                    <option value="FROTO.IS">Ford Otosan</option>
+                                    <option value="GARAN.IS">Garanti BBVA</option>
+                                    <option value="GESAN.IS">Giresun Enerji</option>
+                                    <option value="GUBRF.IS">Gübre Fabrikaları</option>
+                                    <option value="HALKB.IS">Halkbank</option>
+                                    <option value="HEKTS.IS">Hektaş</option>
+                                    <option value="ISCTR.IS">İş Bankası (C)</option>
+                                    <option value="ISGYO.IS">İş GYO</option>
+                                    <option value="ISMEN.IS">İş Yatırım Menkul</option>
+                                    <option value="KARSN.IS">Karsan Otomotiv</option>
+                                    <option value="KAYSE.IS">Kayseri Şeker</option>
+                                    <option value="KCHOL.IS">Koç Holding</option>
+                                    <option value="KMPUR.IS">Kimberly-Clark</option>
+                                    <option value="KONTR.IS">Kontrolmatik</option>
+                                    <option value="KONYA.IS">Konya Çimento</option>
+                                    <option value="KOZAA.IS">Koza Anadolu Metal</option>
+                                    <option value="KOZAL.IS">Koza Altın</option>
+                                    <option value="KRDMD.IS">Kardemir (D)</option>
+                                    <option value="KZBGY.IS">Kızılbük GYO</option>
+                                    <option value="MAVI.IS">Mavi Giyim</option>
+                                    <option value="MGROS.IS">Migros</option>
+                                    <option value="MPARK.IS">MLP Saglik Hizmetleri</option>
+                                    <option value="ODAS.IS">Odaş Elektrik</option>
+                                    <option value="OTKAR.IS">Otokar</option>
+                                    <option value="OYAKC.IS">Oyak Çimento</option>
+                                    <option value="PEKGY.IS">Peker GYO</option>
+                                    <option value="PETKM.IS">Petkim</option>
+                                    <option value="PGSUS.IS">Pegasus</option>
+                                    <option value="QUAGR.IS">QUA Granite</option>
+                                    <option value="SAHOL.IS">Sabancı Holding</option>
+                                    <option value="SARKY.IS">Sarkuysan</option>
+                                    <option value="SASA.IS">SASA Polyester</option>
+                                    <option value="SDTTR.IS">SDT Uzay ve Teknoloji</option>
+                                    <option value="SELEC.IS">Selçuk Ecza Deposu</option>
+                                    <option value="SISE.IS">Şişe Cam</option>
+                                    <option value="SKBNK.IS">Şekerbank</option>
+                                    <option value="SOKM.IS">Şok Marketler</option>
+                                    <option value="TAVHL.IS">TAV Havalimanları</option>
+                                    <option value="TCELL.IS">Turkcell</option>
+                                    <option value="THYAO.IS">Türk Hava Yolları</option>
+                                    <option value="TKFEN.IS">Tekfen Holding</option>
+                                    <option value="TKNSA.IS">Teknosa</option>
+                                    <option value="TLMAN.IS">Trabzon Liman</option>
+                                    <option value="TMSN.IS">Tümosan Motor</option>
+                                    <option value="TOASO.IS">Tofaş Oto</option>
+                                    <option value="TTKOM.IS">Türk Telekom</option>
+                                    <option value="TTRAK.IS">Türk Traktör</option>
+                                    <option value="TUKAS.IS">Tukaş</option>
+                                    <option value="TUPRS.IS">Tüpraş</option>
+                                    <option value="ULKER.IS">Ülker</option>
+                                    <option value="VAKBN.IS">Vakıfbank</option>
+                                    <option value="VESBE.IS">Vestel Beyaz Eşya</option>
+                                    <option value="VESTL.IS">Vestel</option>
+                                    <option value="YKBNK.IS">Yapı Kredi</option>
+                                    <option value="YYLGD.IS">Yayla Agro Gıda</option>
+                                    <option value="ZOREN.IS">Zorlu Enerji</option>
+                                    <!-- ABD Hisseleri -->
+                                    <option value="AAPL">Apple</option>
+                                    <option value="TSLA">Tesla</option>
+                                    <option value="GOOGL">Google</option>
+                                    <option value="MSFT">Microsoft</option>
+                                    <option value="AMZN">Amazon</option>
+                                    <option value="NVDA">NVIDIA</option>
+                                    <option value="META">Meta (Facebook)</option>
+                                    <option value="NFLX">Netflix</option>
+                                    <option value="AMD">AMD</option>
+                                    <option value="INTC">Intel</option>
+                                    <!-- Kripto -->
+                                    <option value="BTC-USD">Bitcoin</option>
+                                    <option value="ETH-USD">Ethereum</option>
+                                    <option value="BNB-USD">Binance Coin</option>
+                                    <option value="XRP-USD">Ripple</option>
+                                    <option value="ADA-USD">Cardano</option>
+                                </datalist>
+                                <select id="periodSelect" class="period-select">
+                                    <option value="1mo">1 Ay</option>
+                                    <option value="3mo" selected>3 Ay</option>
+                                    <option value="6mo">6 Ay</option>
+                                    <option value="1y">1 Yıl</option>
+                                    <option value="2y">2 Yıl</option>
+                                </select>
+                            </div>
+
+                            <div class="action-buttons" style="display: flex; gap: 1rem; width: 100%;">
+                                <button class="btn-primary" id="btnAnalyzeSymbol" style="flex: 1;">
+                                    <span>Analiz Et</span>
+                                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2"
+                                            stroke-linecap="round" stroke-linejoin="round" />
+                                    </svg>
+                                </button>
+                                <button class="btn-primary" id="btnSimulate"
+                                    style="flex: 1; background: var(--secondary-color);">
+                                    <span>Simülasyon</span>
+                                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path
+                                            d="M12 2v6M12 16v6M4.93 4.93l4.24 4.24M14.83 14.83l4.24 4.24M2 12h6M16 12h6M4.93 19.07l4.24-4.24M14.83 9.17l4.24-4.24"
+                                            stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                            stroke-linejoin="round" />
+                                    </svg>
+                                </button>
+                                <button class="btn-outline" id="btnToggleFavorite" aria-label="Favorilere Ekle"
+                                    style="width: 56px; display: flex; align-items: center; justify-content: center;">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round">
+                                        <polygon
+                                            points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2">
+                                        </polygon>
+                                    </svg>
+                                </button>
+                            </div>
+
+                            <div class="favorite-symbols" id="favoriteSymbolsArea" style="display: none;">
+                                <span class="label">Favorilerim:</span>
+                                <div class="chips-container" id="favoriteChips">
+                                    <!-- Populated by JS -->
+                                </div>
+                            </div>
+
+                            <div class="popular-symbols">
+                                <span class="label">Popüler:</span>
+                                <div class="chips-container"
+                                    style="display: inline-flex; gap: 0.5rem; flex-wrap: wrap;">
+                                    <button class="symbol-chip" data-symbol="THYAO.IS">THYAO.IS</button>
+                                    <button class="symbol-chip" data-symbol="GARAN.IS">GARAN.IS</button>
+                                    <button class="symbol-chip" data-symbol="ASELS.IS">ASELS.IS</button>
+                                    <button class="symbol-chip" data-symbol="SISE.IS">SISE.IS</button>
+                                    <button class="symbol-chip" data-symbol="EREGL.IS">EREGL.IS</button>
+                                    <button class="symbol-chip" data-symbol="AAPL">AAPL</button>
+                                    <button class="symbol-chip" data-symbol="TSLA">TSLA</button>
+                                    <button class="symbol-chip" data-symbol="BTC-USD">BTC-USD</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab 2: Chart Image Analysis (NEW) -->
+                <div class="tab-content" id="chartTab">
+                    <div class="upload-card glass-card">
+                        <div class="chart-upload-area">
+                            <div class="upload-icon">
+                                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2" stroke="currentColor"
+                                        stroke-width="2" />
+                                    <circle cx="8.5" cy="8.5" r="1.5" stroke="currentColor" stroke-width="2" />
+                                    <path d="M21 15l-5-5L5 21" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round" />
+                                </svg>
+                            </div>
+                            <h3>Grafik Görsel Analizi</h3>
+                            <p>Grafik görselini yükleyin, gerçek verilere dayalı sinyal analizi alın</p>
+
+                            <!-- Drag & Drop Zone -->
+                            <div class="dropzone" id="chartDropzone">
+                                <div class="dropzone-content" id="dropzoneContent">
+                                    <svg viewBox="0 0 24 24" fill="none"
+                                        style="width:48px;height:48px;color:var(--text-secondary);margin-bottom:0.75rem;">
+                                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" stroke="currentColor"
+                                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                                        <polyline points="17 8 12 3 7 8" stroke="currentColor" stroke-width="2"
+                                            stroke-linecap="round" stroke-linejoin="round" />
+                                        <line x1="12" y1="3" x2="12" y2="15" stroke="currentColor" stroke-width="2"
+                                            stroke-linecap="round" stroke-linejoin="round" />
+                                    </svg>
+                                    <p style="font-weight:600;margin-bottom:0.25rem;">Grafik görselini sürükleyin veya
+                                    </p>
+                                    <label class="dropzone-btn" for="chartFileInput">Dosya Seçin</label>
+                                    <p style="font-size:0.8rem;color:var(--text-secondary);margin-top:0.5rem;">PNG, JPG,
+                                        JPEG • Maks 10MB</p>
+                                </div>
+                                <div class="dropzone-preview" id="dropzonePreview" style="display:none;">
+                                    <img id="chartPreviewImg" alt="Yüklenen grafik">
+                                    <button class="dropzone-remove" id="removeChartImg" title="Kaldır">✕</button>
+                                </div>
+                                <input type="file" id="chartFileInput" accept="image/png,image/jpeg,image/jpg"
+                                    style="display:none;">
+                            </div>
+
+                            <!-- Symbol + Period for Chart Analysis -->
+                            <div class="symbol-input-group" style="margin-top:1.25rem;">
+                                <input type="text" id="chartSymbolInput" placeholder="Sembol: AAPL, THYAO.IS, BTC-USD"
+                                    class="symbol-input" list="chartSymbolSuggestions" autocomplete="off">
+                                <datalist id="chartSymbolSuggestions">
+                                    <!-- Borsa İstanbul - BIST 100 -->
+                                    <option value="AEFES.IS">Anadolu Efes</option>
+                                    <option value="AKBNK.IS">Akbank</option>
+                                    <option value="AKCNS.IS">Akçansa Çimento</option>
+                                    <option value="AKSEN.IS">Aksa Enerji</option>
+                                    <option value="ALARK.IS">Alarko Holding</option>
+                                    <option value="ARCLK.IS">Arçelik</option>
+                                    <option value="ASELS.IS">ASELSAN</option>
+                                    <option value="ASTOR.IS">Astor Enerji</option>
+                                    <option value="BIMAS.IS">BİM Mağazalar</option>
+                                    <option value="CCOLA.IS">Coca-Cola İçecek</option>
+                                    <option value="DOAS.IS">Doğuş Otomotiv</option>
+                                    <option value="DOHOL.IS">Doğan Holding</option>
+                                    <option value="EKGYO.IS">Emlak Konut GYO</option>
+                                    <option value="ENKAI.IS">Enka İnşaat</option>
+                                    <option value="EREGL.IS">Ereğli Demir Çelik</option>
+                                    <option value="FROTO.IS">Ford Otosan</option>
+                                    <option value="GARAN.IS">Garanti BBVA</option>
+                                    <option value="GUBRF.IS">Gübre Fabrikaları</option>
+                                    <option value="HALKB.IS">Halkbank</option>
+                                    <option value="ISCTR.IS">İş Bankası (C)</option>
+                                    <option value="KCHOL.IS">Koç Holding</option>
+                                    <option value="KOZAL.IS">Koza Altın</option>
+                                    <option value="KRDMD.IS">Kardemir (D)</option>
+                                    <option value="MGROS.IS">Migros</option>
+                                    <option value="OTKAR.IS">Otokar</option>
+                                    <option value="PETKM.IS">Petkim</option>
+                                    <option value="PGSUS.IS">Pegasus</option>
+                                    <option value="SAHOL.IS">Sabancı Holding</option>
+                                    <option value="SASA.IS">SASA Polyester</option>
+                                    <option value="SISE.IS">Şişe Cam</option>
+                                    <option value="SOKM.IS">Şok Marketler</option>
+                                    <option value="TAVHL.IS">TAV Havalimanları</option>
+                                    <option value="TCELL.IS">Turkcell</option>
+                                    <option value="THYAO.IS">Türk Hava Yolları</option>
+                                    <option value="TKFEN.IS">Tekfen Holding</option>
+                                    <option value="TOASO.IS">Tofaş Oto</option>
+                                    <option value="TTKOM.IS">Türk Telekom</option>
+                                    <option value="TUPRS.IS">Tüpraş</option>
+                                    <option value="VAKBN.IS">Vakıfbank</option>
+                                    <option value="VESTL.IS">Vestel</option>
+                                    <option value="YKBNK.IS">Yapı Kredi</option>
+                                    <option value="ZOREN.IS">Zorlu Enerji</option>
+                                    <!-- ABD Hisseleri -->
+                                    <option value="AAPL">Apple</option>
+                                    <option value="TSLA">Tesla</option>
+                                    <option value="GOOGL">Google</option>
+                                    <option value="MSFT">Microsoft</option>
+                                    <option value="NVDA">NVIDIA</option>
+                                    <option value="META">Meta (Facebook)</option>
+                                    <!-- Kripto -->
+                                    <option value="BTC-USD">Bitcoin</option>
+                                    <option value="ETH-USD">Ethereum</option>
+                                </datalist>
+                                <select id="chartPeriodSelect" class="period-select">
+                                    <option value="1mo">1 Ay</option>
+                                    <option value="3mo" selected>3 Ay</option>
+                                    <option value="6mo">6 Ay</option>
+                                    <option value="1y">1 Yıl</option>
+                                    <option value="2y">2 Yıl</option>
+                                </select>
+                            </div>
+
+                            <button class="btn-primary btn-chart-analyze" id="btnAnalyzeChart"
+                                style="width:100%;margin-top:1rem;">
+                                <svg viewBox="0 0 24 24" fill="none"
+                                    style="width:20px;height:20px;margin-right:0.5rem;">
+                                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round" />
+                                    <polyline points="22 4 12 14.01 9 11.01" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round" />
+                                </svg>
+                                <span>Sinyalleri Analiz Et</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Analysis Results Section -->
+            <section class="results-section" id="resultsSection" style="display: none;">
+
+                <!-- Loading State -->
+                <div class="loading-state" id="loadingState">
+                    <div class="loading-spinner"></div>
+                    <h3>Analiz Ediliyor...</h3>
+                    <p>AI modeliniz grafiği inceliyor</p>
+                </div>
+
+                <!-- Results Content -->
+                <div class="results-content" id="resultsContent" style="display: none;">
+
+                    <!-- Result Header with Share -->
+                    <div class="result-header"
+                        style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                        <h2 id="resultTitle" style="margin: 0;">Analiz Sonucu</h2>
+                        <div class="share-actions" style="display: flex; gap: 0.5rem;">
+                            <button onclick="shareAnalysis('whatsapp')" class="btn-icon"
+                                style="background: #25D366; color: white; border: none; width: 36px; height: 36px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.2s;"
+                                title="WhatsApp'ta Paylaş" onmouseover="this.style.transform='scale(1.1)'"
+                                onmouseout="this.style.transform='scale(1)'">
+                                <svg viewBox="0 0 24 24" fill="currentColor" style="width: 20px; height: 20px;">
+                                    <path
+                                        d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" />
+                                </svg>
+                            </button>
+                            <button onclick="shareAnalysis('telegram')" class="btn-icon"
+                                style="background: #0088cc; color: white; border: none; width: 36px; height: 36px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.2s;"
+                                title="Telegram'da Paylaş" onmouseover="this.style.transform='scale(1.1)'"
+                                onmouseout="this.style.transform='scale(1)'">
+                                <svg viewBox="0 0 24 24" fill="currentColor" style="width: 20px; height: 20px;">
+                                    <path
+                                        d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z" />
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Signal Cards (Chart Image Analysis) -->
+                    <div class="signal-section" id="signalSection" style="display:none;">
+                        <!-- Uploaded Image Preview -->
+                        <div class="glass-card signal-image-card" id="signalImageCard" style="display:none;">
+                            <img id="signalPreviewImg" alt="Yüklenen grafik">
+                        </div>
+                        <!-- Overall Signal Badge -->
+                        <div class="glass-card signal-overview-card">
+                            <div class="signal-badge" id="overallSignalBadge">
+                                <span class="signal-icon" id="signalIcon">🟡</span>
+                                <span class="signal-text" id="signalText">BEKLE</span>
+                            </div>
+                            <div class="signal-meta">
+                                <span class="signal-price" id="signalPrice"></span>
+                                <span class="signal-confidence" id="signalConfidence"></span>
+                            </div>
+                            <div class="signal-counts" id="signalCounts">
+                                <span class="count-buy"><span class="count-num" id="countBuy">0</span> AL</span>
+                                <span class="count-sell"><span class="count-num" id="countSell">0</span> SAT</span>
+                                <span class="count-hold"><span class="count-num" id="countHold">0</span> BEKLE</span>
+                            </div>
+                        </div>
+                        <!-- Individual Signals List -->
+                        <div class="glass-card signal-list-card">
+                            <div class="card-header">
+                                <div class="card-icon">
+                                    <svg viewBox="0 0 24 24" fill="none">
+                                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" stroke="currentColor"
+                                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                                        <polyline points="22 4 12 14.01 9 11.01" stroke="currentColor" stroke-width="2"
+                                            stroke-linecap="round" stroke-linejoin="round" />
+                                    </svg>
+                                </div>
+                                <h3>Detaylı Sinyaller</h3>
+                            </div>
+                            <div class="signal-items" id="signalItems">
+                                <!-- Populated by JS -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Price Chart -->
+                    <div class="glass-card chart-card">
+                        <div class="card-header">
+                            <div class="card-icon">
+                                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M12 20V10M18 20V4M6 20v-4" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round" />
+                                </svg>
+                            </div>
+                            <h3>Fiyat Grafiği & İndikatörler</h3>
+
+                            <div class="chart-actions"
+                                style="margin-left: auto; display: flex; align-items: center; gap: 0.5rem;">
+                                <button id="btnInitCompare" class="btn-outline"
+                                    style="padding: 0.4rem 0.8rem; font-size: 0.875rem;">
+                                    Karşılaştır
+                                </button>
+
+                                <div id="compareInputGroup" style="display: none; align-items: center; gap: 0.5rem;">
+                                    <input type="text" id="compareSymbolInput" placeholder="VS Sembol"
+                                        list="compareSuggestions" autocomplete="off"
+                                        style="padding: 0.4rem; border-radius: 0.5rem; border: 1px solid var(--glass-border); background: var(--input-bg); color: var(--text-primary); width: 120px; text-transform: uppercase;">
+                                    <datalist id="compareSuggestions">
+                                        <!-- Borsa İstanbul - BIST 100 -->
+                                        <option value="AEFES.IS">Anadolu Efes</option>
+                                        <option value="AKBNK.IS">Akbank</option>
+                                        <option value="AKCNS.IS">Akçansa Çimento</option>
+                                        <option value="AKSEN.IS">Aksa Enerji</option>
+                                        <option value="ARCLK.IS">Arçelik</option>
+                                        <option value="ASELS.IS">ASELSAN</option>
+                                        <option value="ASTOR.IS">Astor Enerji</option>
+                                        <option value="BIMAS.IS">BİM Mağazalar</option>
+                                        <option value="CCOLA.IS">Coca-Cola İçecek</option>
+                                        <option value="DOAS.IS">Doğuş Otomotiv</option>
+                                        <option value="ENKAI.IS">Enka İnşaat</option>
+                                        <option value="EREGL.IS">Ereğli Demir Çelik</option>
+                                        <option value="FROTO.IS">Ford Otosan</option>
+                                        <option value="GARAN.IS">Garanti BBVA</option>
+                                        <option value="HALKB.IS">Halkbank</option>
+                                        <option value="ISCTR.IS">İş Bankası (C)</option>
+                                        <option value="KCHOL.IS">Koç Holding</option>
+                                        <option value="KOZAL.IS">Koza Altın</option>
+                                        <option value="MGROS.IS">Migros</option>
+                                        <option value="PETKM.IS">Petkim</option>
+                                        <option value="PGSUS.IS">Pegasus</option>
+                                        <option value="SAHOL.IS">Sabancı Holding</option>
+                                        <option value="SASA.IS">SASA Polyester</option>
+                                        <option value="SISE.IS">Şişe Cam</option>
+                                        <option value="TAVHL.IS">TAV Havalimanları</option>
+                                        <option value="TCELL.IS">Turkcell</option>
+                                        <option value="THYAO.IS">Türk Hava Yolları</option>
+                                        <option value="TKFEN.IS">Tekfen Holding</option>
+                                        <option value="TOASO.IS">Tofaş Oto</option>
+                                        <option value="TTKOM.IS">Türk Telekom</option>
+                                        <option value="TUPRS.IS">Tüpraş</option>
+                                        <option value="VAKBN.IS">Vakıfbank</option>
+                                        <option value="YKBNK.IS">Yapı Kredi</option>
+                                        <!-- ABD Hisseleri -->
+                                        <option value="AAPL">Apple</option>
+                                        <option value="TSLA">Tesla</option>
+                                        <option value="GOOGL">Google</option>
+                                        <option value="MSFT">Microsoft</option>
+                                        <option value="AMZN">Amazon</option>
+                                        <option value="NVDA">NVIDIA</option>
+                                        <option value="META">Meta</option>
+                                        <!-- Kripto -->
+                                        <option value="BTC-USD">Bitcoin</option>
+                                        <option value="ETH-USD">Ethereum</option>
+                                    </datalist>
+                                    <button id="btnApplyCompare" class="btn-primary"
+                                        style="padding: 0.4rem 0.8rem; width: auto; font-size: 0.875rem;">
+                                        Ekle
+                                    </button>
+                                    <button id="btnCancelCompare" class="btn-outline"
+                                        style="padding: 0.4rem; width: 32px; display: flex; align-items: center; justify-content: center; color: var(--color-danger); border-color: transparent;">
+                                        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"
+                                            style="width: 16px; height: 16px;">
+                                            <path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2"
+                                                stroke-linecap="round" stroke-linejoin="round" />
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div
+                            style="display: flex; justify-content: space-between; align-items: center; padding: 0 0.5rem;">
+                            <div></div>
+                            <div id="priceBadge"
+                                style="display: none; background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 0.75rem; padding: 0.4rem 1rem; font-weight: 700; font-size: 1.1rem;">
+                            </div>
+                        </div>
+                        <div class="chart-container" style="position: relative; height: 400px; width: 100%;">
+                            <canvas id="priceChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Executive Summary -->
+                    <div class="glass-card summary-card">
+                        <div class="card-header">
+                            <div class="card-icon">
+                                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M9 11l3 3L22 4" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round" />
+                                    <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"
+                                        stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round" />
+                                </svg>
+                            </div>
+                            <h3>Executive Summary</h3>
+                        </div>
+                        <div class="sentiment-badge" id="sentimentBadge">
+                            <span class="sentiment-dot"></span>
+                            <span id="sentimentText">Analyzing...</span>
+                        </div>
+                        <p class="summary-text" id="summaryText"></p>
+                    </div>
+
+                    <!-- Detailed Analysis -->
+                    <div class="glass-card analysis-card">
+                        <div class="card-header">
+                            <div class="card-icon">
+                                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M3 3v18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round" />
+                                    <path d="M18 17l-5-5-4 4-3-3" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round" />
+                                </svg>
+                            </div>
+                            <h3>Detaylı Bulgular</h3>
+                        </div>
+                        <div class="analysis-sections" id="analysisSections">
+                            <!-- Will be populated by JavaScript -->
+                        </div>
+                    </div>
+
+                    <!-- Trade Strategy -->
+                    <div class="glass-card strategy-card">
+                        <div class="card-header">
+                            <div class="card-icon">
+                                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M12 2L2 7l10 5 10-5-10-5z" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round" />
+                                    <path d="M2 17l10 5 10-5M2 12l10 5 10-5" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round" />
+                                </svg>
+                            </div>
+                        </div>
+                        <h3>İşlem Stratejisi</h3>
+                        <span class="strategy-subtitle">Neon Analyz Yapay Zeka</span>
+                    </div>
+                    <div class="strategy-grid" id="strategyGrid">
+                        <!-- Will be populated by JavaScript -->
+                    </div>
+                </div>
+
+                <!-- Interactive Trading Simulation -->
+                <div id="simulationContent" style="display: none;">
+                    <div class="result-header"
+                        style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                        <h2 id="simResultTitle">Trading Simülasyonu</h2>
+                    </div>
+
+                    <!-- Simulation Portfolio Bar -->
+                    <div class="glass-card" style="padding: 1rem 1.5rem; margin-bottom: 1.5rem;">
+                        <div
+                            style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+                            <div style="display: flex; gap: 2rem; align-items: center; flex-wrap: wrap;">
+                                <div>
+                                    <span style="font-size: 0.8rem; color: var(--text-secondary); display: block;">💰
+                                        Bakiye</span>
+                                    <span id="simBalance" style="font-size: 1.3rem; font-weight: 700;">-</span>
+                                </div>
+                                <div>
+                                    <span style="font-size: 0.8rem; color: var(--text-secondary); display: block;">📦
+                                        Pozisyon</span>
+                                    <span id="simPosition" style="font-size: 1.3rem; font-weight: 700;">Yok</span>
+                                </div>
+                                <div>
+                                    <span style="font-size: 0.8rem; color: var(--text-secondary); display: block;">📊
+                                        Toplam Değer</span>
+                                    <span id="simEquity" style="font-size: 1.3rem; font-weight: 700;">-</span>
+                                </div>
+                                <div>
+                                    <span style="font-size: 0.8rem; color: var(--text-secondary); display: block;">🎯
+                                        Kâr/Zarar</span>
+                                    <span id="simPnl" style="font-size: 1.3rem; font-weight: 700;">%0.00</span>
+                                </div>
+                            </div>
+                            <div>
+                                <span
+                                    style="font-size: 0.8rem; color: var(--text-secondary); display: block;">Gün</span>
+                                <span id="simDay" style="font-size: 1.3rem; font-weight: 700;">0 / 0</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Simulation Chart -->
+                    <div class="glass-card chart-card" style="margin-bottom: 1.5rem;">
+                        <div class="card-header" style="border-bottom: none; padding-bottom: 0; margin-bottom: 0.5rem;">
+                            <h3>📈 Fiyat Grafiği</h3>
+                            <span id="simCurrentPrice"
+                                style="margin-left: auto; font-size: 1.2rem; font-weight: 700;"></span>
+                        </div>
+                        <div class="chart-container" style="position: relative; height: 350px; width: 100%;">
+                            <canvas id="simChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Playback Controls -->
+                    <div id="simActions" class="glass-card" style="padding: 1.25rem 1.5rem; margin-bottom: 1.5rem;">
+                        <!-- Progress Bar -->
+                        <div style="margin-bottom: 1rem;">
+                            <input type="range" id="simProgress" min="0" max="100" value="0"
+                                style="width: 100%; accent-color: var(--primary-color); cursor: pointer;">
+                        </div>
+
+                        <!-- Player Controls Row -->
+                        <div
+                            style="display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap;">
+                            <!-- Left: Trade Buttons -->
+                            <div style="display: flex; gap: 0.5rem;">
+                                <button id="simBtnBuy" class="btn-primary"
+                                    style="padding: 0.6rem 1.2rem; background: var(--accent-color); font-size: 0.95rem; font-weight: 700; border-radius: 0.75rem;">
+                                    📥 AL
+                                </button>
+                                <button id="simBtnSell" class="btn-primary"
+                                    style="padding: 0.6rem 1.2rem; background: var(--danger-color); font-size: 0.95rem; font-weight: 700; border-radius: 0.75rem;"
+                                    disabled>
+                                    📤 SAT
+                                </button>
+                            </div>
+
+                            <!-- Center: Playback -->
+                            <div style="display: flex; align-items: center; gap: 0.5rem;">
+                                <button id="simBtnPrev5" class="btn-outline"
+                                    style="padding: 0.5rem 0.75rem; font-size: 0.85rem; border-radius: 0.5rem;">
+                                    ⏪ -5
+                                </button>
+                                <button id="simBtnPlayPause" class="btn-primary"
+                                    style="padding: 0.6rem 1.5rem; font-size: 1.1rem; border-radius: 0.75rem;">
+                                    ▶️ Oynat
+                                </button>
+                                <button id="simBtnNext5" class="btn-outline"
+                                    style="padding: 0.5rem 0.75rem; font-size: 0.85rem; border-radius: 0.5rem;">
+                                    +5 ⏩
+                                </button>
+                            </div>
+
+                            <!-- Right: Speed -->
+                            <div style="display: flex; align-items: center; gap: 0.4rem;">
+                                <span style="font-size: 0.8rem; color: var(--text-secondary);">Hız:</span>
+                                <select id="simSpeed"
+                                    style="padding: 0.4rem 0.6rem; border-radius: 0.5rem; border: 1px solid var(--card-border); background: var(--card-bg); color: var(--text-primary); font-size: 0.85rem; cursor: pointer;">
+                                    <option value="800">1x</option>
+                                    <option value="400" selected>2x</option>
+                                    <option value="200">5x</option>
+                                    <option value="100">10x</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Trade Log -->
+                    <div class="glass-card" style="padding: 1.5rem;">
+                        <h3 style="margin-bottom: 1rem;">📝 İşlem Geçmişi</h3>
+                        <div id="simTradeLog" style="max-height: 200px; overflow-y: auto; font-size: 0.9rem;">
+                            <p style="color: var(--text-secondary);">Henüz işlem yok. Grafikte bir gün ilerleyip AL veya
+                                SAT butonlarına basın.</p>
+                        </div>
+                    </div>
+
+                    <!-- Final Score (hidden until game ends) -->
+                    <div id="simFinalScore" class="glass-card"
+                        style="display: none; padding: 2rem; text-align: center; margin-top: 1.5rem;">
+                        <h2 style="margin-bottom: 1rem;">🏆 Simülasyon Tamamlandı!</h2>
+                        <div
+                            style="display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 1rem; margin-bottom: 1.5rem;">
+                            <div>
+                                <span
+                                    style="display: block; font-size: 0.9rem; color: var(--text-secondary);">Başlangıç</span>
+                                <span id="finalInitial" style="font-size: 1.25rem; font-weight: 700;">-</span>
+                            </div>
+                            <div>
+                                <span style="display: block; font-size: 0.9rem; color: var(--text-secondary);">Son
+                                    Bakiye</span>
+                                <span id="finalEquity" style="font-size: 1.25rem; font-weight: 700;">-</span>
+                            </div>
+                            <div>
+                                <span style="display: block; font-size: 0.9rem; color: var(--text-secondary);">Toplam
+                                    Getiri</span>
+                                <span id="finalReturn" style="font-size: 1.5rem; font-weight: 800;">-</span>
+                            </div>
+                            <div>
+                                <span style="display: block; font-size: 0.9rem; color: var(--text-secondary);">İşlem
+                                    Sayısı</span>
+                                <span id="finalTrades" style="font-size: 1.25rem; font-weight: 700;">-</span>
+                            </div>
+                        </div>
+                        <button id="simBtnRestart" class="btn-primary" style="width: auto; margin: 0 auto;">
+                            🔄 Tekrar Oyna
+                        </button>
+                    </div>
+                </div>
+        </div>
+        </div>
+
+        <!-- Disclaimer -->
+        <div class="disclaimer">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2" />
+                <path d="M12 8v4M12 16h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            </svg>
+            <p>Bu analiz yalnızca eğitim amaçlıdır ve finansal tavsiye niteliği taşımaz.</p>
+        </div>
+
+        </div>
+        </section>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer"
+        style="margin-top: auto; padding: 1.5rem 0; background: var(--glass-bg); border-top: 1px solid var(--glass-border); text-align: center; font-size: 0.875rem; color: var(--color-text-secondary);">
+        <div class="container">
+            <p>&copy; 2026 Neon Analyz. Tüm hakları saklıdır.</p>
+            <div style="margin-top: 0.5rem; display: flex; justify-content: center; gap: 1rem; opacity: 0.7;">
+                <a href="#" onclick="openLegalModal('privacy');return false"
+                    style="color:inherit;text-decoration:none;cursor:pointer;"
+                    onmouseover="this.style.textDecoration='underline'"
+                    onmouseout="this.style.textDecoration='none'">Gizlilik Politikası</a>
+                <span>•</span>
+                <a href="#" onclick="openLegalModal('terms');return false"
+                    style="color:inherit;text-decoration:none;cursor:pointer;"
+                    onmouseover="this.style.textDecoration='underline'"
+                    onmouseout="this.style.textDecoration='none'">Kullanım Koşulları</a>
+                <span>•</span>
+                <a href="#" onclick="openLegalModal('disclaimer');return false"
+                    style="color:inherit;text-decoration:none;cursor:pointer;"
+                    onmouseover="this.style.textDecoration='underline'"
+                    onmouseout="this.style.textDecoration='none'">Yasal Uyarı</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Legal Modal -->
+    <div id="legalModal"
+        style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,0.6);backdrop-filter:blur(8px);align-items:center;justify-content:center;">
+        <div
+            style="background:var(--card-bg,#fff);border:1px solid var(--card-border,#e2e8f0);border-radius:1.25rem;max-width:640px;width:90%;max-height:80vh;overflow-y:auto;padding:2rem 2.5rem;position:relative;box-shadow:0 25px 50px rgba(0,0,0,0.25);">
+            <button onclick="closeLegalModal()"
+                style="position:absolute;top:1rem;right:1rem;background:none;border:none;font-size:1.5rem;cursor:pointer;color:var(--text-secondary,#64748b);line-height:1;">✕</button>
+            <h2 id="legalModalTitle" style="margin:0 0 1.5rem 0;font-size:1.5rem;color:var(--text-primary,#1e293b);">
+            </h2>
+            <div id="legalModalBody" style="font-size:0.95rem;line-height:1.7;color:var(--text-secondary,#475569);">
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        const legalContent = { privacy: { title: '🔒 Gizlilik Politikası', body: '<p><strong>Son Güncelleme:</strong> Şubat 2026</p><h3 style="margin-top:1.25rem">1. Toplanan Veriler</h3><p>Neon Analyz platformu, kullanıcılardan minimum düzeyde veri toplar. Analiz yapılan hisse senedi sembolleri ve periyot bilgileri yalnızca anlık işlem için kullanılır ve <strong>saklanmaz</strong>.</p><h3 style="margin-top:1.25rem">2. Çerez Kullanımı</h3><p>Platformumuz yalnızca temel işlevsellik için gerekli olan yerel depolama (localStorage) kullanır. Favori listesi ve tema tercihi gibi bilgiler yalnızca tarayıcınızda saklanır.</p><h3 style="margin-top:1.25rem">3. Üçüncü Taraf Hizmetler</h3><p>Finansal veriler <strong>Yahoo Finance (yfinance)</strong> üzerinden çekilmektedir. Bu hizmetin kendi gizlilik politikası geçerlidir.</p><h3 style="margin-top:1.25rem">4. Veri Güvenliği</h3><p>Tüm veri iletişimi yerel ağ üzerinden gerçekleşir. Kişisel bilgi talep edilmez ve sunucularda kullanıcı verisi depolanmaz.</p>' }, terms: { title: '📋 Kullanım Koşulları', body: '<p><strong>Son Güncelleme:</strong> Şubat 2026</p><h3 style="margin-top:1.25rem">1. Hizmet Tanımı</h3><p>Neon Analyz, hisse senedi ve kripto paralara yönelik <strong>ücretsiz teknik analiz</strong> hizmeti sunan bir platformdur. Tüm analizler algoritmik yöntemlerle otomatik olarak oluşturulur.</p><h3 style="margin-top:1.25rem">2. Kullanım Şartları</h3><p>Platform tamamen ücretsizdir ve kayıt gerektirmez. Kullanıcılar, platformu yalnızca kişisel ve eğitim amaçlı kullanabilir.</p><h3 style="margin-top:1.25rem">3. Sınırlamalar</h3><ul style="padding-left:1.25rem;margin:0.75rem 0"><li>Platform 7/24 erişilebilirlik garantisi vermez</li><li>Veri kaynağı kaynaklı gecikmeler olabilir</li><li>Analizler geçmiş verilere dayalıdır ve gelecek tahmini değildir</li></ul><h3 style="margin-top:1.25rem">4. Fikri Mülkiyet</h3><p>Neon Analyz markası, tasarımı ve kaynak kodları telif hakkı ile korunmaktadır. İzinsiz kopyalama veya ticari kullanım yasaktır.</p>' }, disclaimer: { title: '⚠️ Yasal Uyarı', body: '<p><strong>Son Güncelleme:</strong> Şubat 2026</p><div style="background:rgba(245,158,11,0.1);border:1px solid rgba(245,158,11,0.3);border-radius:0.75rem;padding:1rem 1.25rem;margin:1rem 0"><p style="margin:0;font-weight:600;color:#f59e0b">⚠️ Bu platform yatırım tavsiyesi sunmaz!</p></div><h3 style="margin-top:1.25rem">1. Yatırım Tavsiyesi Değildir</h3><p>Neon Analyz tarafından sağlanan tüm analizler, grafikler ve strateji önerileri <strong>yalnızca eğitim ve bilgilendirme amaçlıdır</strong>. Hiçbir şekilde yatırım tavsiyesi olarak yorumlanmamalıdır.</p><h3 style="margin-top:1.25rem">2. Risk Uyarısı</h3><p>Hisse senedi, kripto para ve diğer finansal araçlarda işlem yapmak <strong>yüksek risk</strong> içerir. Yatırımlarınızın bir kısmını veya tamamını kaybedebilirsiniz. Geçmiş performans, gelecekteki sonuçların göstergesi değildir.</p><h3 style="margin-top:1.25rem">3. Sorumluluk Reddi</h3><p>Neon Analyz ve geliştiricileri, platform kullanımından kaynaklanan herhangi bir mali kayıptan <strong>sorumlu tutulamaz</strong>.</p><h3 style="margin-top:1.25rem">4. Profesyonel Danışmanlık</h3><p>Yatırım kararları vermeden önce mutlaka lisanslı bir finansal danışmana başvurunuz.</p>' } };
+        function openLegalModal(t) { const m = document.getElementById('legalModal'), c = legalContent[t]; if (!c) return; document.getElementById('legalModalTitle').textContent = c.title; document.getElementById('legalModalBody').innerHTML = c.body; m.style.display = 'flex'; document.body.style.overflow = 'hidden'; }
+        function closeLegalModal() { document.getElementById('legalModal').style.display = 'none'; document.body.style.overflow = ''; }
+        document.getElementById('legalModal').addEventListener('click', function (e) { if (e.target === this) closeLegalModal(); });
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeLegalModal(); });
+    </script>
+</body>
+
+</html>
